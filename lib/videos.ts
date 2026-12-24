@@ -820,6 +820,275 @@ export const videos: Video[] = [
       },
     ],
   },
+  {
+    id: "WHPIGQZhQ6k",
+    slug: "llm-inference-prefill-vs-decode",
+    title: "LLM Inference Explained: Prefill vs Decode",
+    description:
+      "How does ChatGPT actually generate an answer — and why can the same model be compute-bound in one stage and memory-bandwidth-bound in the next? A breakdown of LLM inference: the prefill and decode phases, the KV cache, and four techniques engineers use to make inference faster: quantization, PagedAttention, continuous batching and speculative decoding.",
+    summary:
+      "An LLM does not write its answer all at once. It first processes the whole prompt in the prefill phase, computing key and value tensors for every token and storing them in the KV cache, then generates the response one token at a time in the decode phase. Both phases use exactly the same weights, yet they hit different limits: prefill runs large parallel matrix multiplications and is compute-bound, while decode processes one token per step and spends most of its time loading weights and cache from GPU memory, so it is memory-bandwidth-bound. Harsh Gupta walks through how quantization, PagedAttention, continuous batching and speculative decoding attack those bottlenecks — and the trade-offs each one brings in memory, latency, throughput and output quality.",
+    uploadDate: "2026-11-13T04:30:10-08:00",
+    duration: "PT5M43S",
+    durationLabel: "5:43",
+    topics: ["LLM inference", "Prefill & decode", "KV cache", "Quantization", "PagedAttention", "Continuous batching", "Speculative decoding"],
+    takeaways: [
+      "Inference is running an already-trained model on new input; during inference the learned weights stay fixed.",
+      "Prefill processes the whole prompt at once, computes key and value tensors in every layer and stores them in the KV cache. Because all input tokens are known upfront, the GPU can parallelize the work.",
+      "Decode generates one token per step, reading previous tokens' keys and values from the KV cache instead of recomputing them: read, store, repeat. This is autoregressive generation.",
+      "Prefill is generally compute-bound; decode, especially at low batch sizes, is memory-bandwidth-bound because loading weights and cache takes longer than the computation itself.",
+      "Quantization (FP16 to INT8 or INT4) cuts memory footprint and memory traffic, but lower precision can degrade output quality.",
+      "PagedAttention stores the KV cache in small fixed-size blocks, reducing fragmentation so a server can handle more concurrent requests; continuous batching swaps finished requests out at every iteration to keep the GPU busy.",
+      "Speculative decoding lets a small draft model propose several tokens that the large model verifies in one forward pass — worthwhile only when the draft model is accurate enough.",
+    ],
+    chapters: [
+      {
+        start: 0,
+        title: "How ChatGPT generates responses",
+        paragraphs: [
+          "When ChatGPT generates your response, it doesn't produce the entire answer all at once. It first processes your prompt, then generates one token, then the next, and the next. But here's the interesting part — the GPU performance bottlenecks for these two stages are completely different.",
+          "Hey, I'm Harsh. Today we're going to tackle an interesting engineering problem. While processing the prompt, the same model performs compute-heavy operations, but while generating the response, memory bandwidth can become the performance bottleneck. So without wasting time, let's find out why.",
+        ],
+      },
+      {
+        start: 28,
+        title: "What is LLM inference?",
+        paragraphs: [
+          "First, let's understand the basic concept of LLM inference: passing new input into an already-trained model to generate an output. During the training phase, the model learns from massive amounts of data and updates its weights through optimization. During inference, however, the model's learned weights remain fixed.",
+          "That means when you send a prompt to ChatGPT and it generates an answer, that runtime execution is called inference. Now let's see what actually happens under the hood.",
+        ],
+      },
+      {
+        start: 54,
+        title: "How inference works: prefill and decode",
+        paragraphs: [
+          "First, the tokenizer converts your entire prompt into tokens. These tokens pass through the layers of the transformer model, where the model processes the entire input context. This stage is called the prefill phase. Here, each transformer layer computes key and value tensors for the attention mechanism, which are then stored in the KV cache. The advantage is that during future token generation, the key and value representations of previous tokens don't need to be recomputed. And because the entire prompt is available upfront, the GPU can parallelize the computation across all input tokens. That is prefill.",
+          "As soon as prefill finishes, the decode phase begins. After prefill, the model has computed the probability distribution for the next token. Suppose the first output token generated is \"the\". To generate the subsequent token, the model needs the context of previous tokens. However, their key and value tensors are already stored in the KV cache, so the model doesn't recompute them. It simply reads the existing cache, computes attention states only for the newly generated token, and produces the next token.",
+          "Read, store, repeat. At each generation step, one new token is processed and the KV cache is updated. This sequential generation process is known as autoregressive generation.",
+        ],
+      },
+      {
+        start: 128,
+        title: "Compute-bound vs memory-bound",
+        paragraphs: [
+          "Now comes the biggest technical catch. Prefill and decode share the exact same transformer weights, yet their performance bottlenecks are completely different.",
+          "In prefill, multiple input tokens are processed simultaneously. This involves large matrix multiplications that fully utilize the GPU's compute capacity, making it generally a compute-bound workload.",
+          "In decode, however, especially at low batch sizes, typically only one token is processed per step. At every step, the model weights and relevant KV cache data must be loaded from GPU memory, and that data transfer can take significantly longer than the actual computation. As a result, the GPU's compute cores remain underutilized and memory bandwidth becomes the limiting factor. Decode turns into a memory-bandwidth-bound workload.",
+        ],
+      },
+      {
+        start: 170,
+        title: "How to optimize LLM inference",
+        paragraphs: [
+          "So how do engineers optimize these bottlenecks to make inference fast and scalable? Let's look at four key techniques used in practice.",
+        ],
+      },
+      {
+        start: 178,
+        title: "Quantization",
+        paragraphs: [
+          "First: quantization. Large model weights consume a substantial amount of GPU memory. Quantization converts high-precision formats like FP16 into lower-precision formats such as INT8 or INT4. This significantly reduces the memory footprint and memory traffic, accelerating inference on compatible hardware with optimized kernels. However, lower precision can sometimes degrade output quality.",
+        ],
+      },
+      {
+        start: 204,
+        title: "PagedAttention (vLLM)",
+        paragraphs: [
+          "Next is PagedAttention. Each user request maintains its own KV cache, and managing memory allocation across multiple concurrent requests is challenging. vLLM's PagedAttention is inspired by virtual memory paging in operating systems. It organizes the KV cache into small, fixed-size blocks that can be stored in non-contiguous regions of GPU memory. This minimizes memory fragmentation and wasted capacity, allowing the system to serve significantly more concurrent requests.",
+        ],
+      },
+      {
+        start: 232,
+        title: "Continuous batching",
+        paragraphs: [
+          "Third is continuous batching. In traditional static batching, all requests in a batch are processed together. If some finish earlier than others, their slots sit idle. With continuous batching, the scheduler operates at the iteration level, ejecting completed requests and inserting new incoming ones on the fly. This drives higher GPU utilization and maximizes overall throughput.",
+        ],
+      },
+      {
+        start: 253,
+        title: "Speculative decoding",
+        paragraphs: [
+          "Fourth is speculative decoding. Normally, a large model generates tokens strictly one by one. In speculative decoding, a smaller, faster draft model speculatively predicts multiple tokens. The large target model then verifies these proposed tokens in parallel in a single forward pass. Tokens that pass verification are accepted, and if a token is incorrect, the target model applies the correct continuation. This significantly reduces the cost of sequential generation, especially when the draft model achieves high prediction accuracy.",
+        ],
+      },
+      {
+        start: 281,
+        title: "The trade-offs of LLM optimization",
+        paragraphs: [
+          "However, every optimization comes with trade-offs. Quantization saves memory but can impact output quality. The KV cache eliminates redundant computation, yet consumes substantial GPU VRAM. Batching boosts overall throughput, but queuing and scheduling overhead can increase individual user latency. And speculative decoding is only beneficial when the draft model predicts tokens with high enough accuracy.",
+          "Production systems engineering isn't just about raw speed. It is a delicate balancing act between memory, latency, throughput and output quality.",
+        ],
+      },
+      {
+        start: 310,
+        title: "Final takeaway",
+        paragraphs: [
+          "So the next time you send a prompt and see the response streaming back, you'll know exactly what's happening behind the scenes. Prefill processed the prompt, decode generated the response token by token, and the KV cache made it possible to reuse previous computations.",
+          "Training a model builds the intelligence. Serving it efficiently at scale is pure backend architecture. If you enjoy behind-the-scenes AI engineering deep dives, subscribe, because there is far more happening inside these AI systems than just the model itself.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is the difference between prefill and decode?",
+        a: "Prefill processes the entire prompt at once, computing key and value tensors in every transformer layer and storing them in the KV cache. Decode then generates the response one token at a time, reusing the cached keys and values and adding new ones for each generated token.",
+      },
+      {
+        q: "Why is decode memory-bandwidth-bound?",
+        a: "At low batch sizes decode processes roughly one token per step, but every step still has to load the model weights and the relevant KV cache from GPU memory. Moving that data takes longer than the computation itself, so the compute cores sit underused and memory bandwidth becomes the limit.",
+      },
+      {
+        q: "What does the KV cache do?",
+        a: "It stores the attention keys and values of tokens that have already been processed, so the model does not recompute them at every generation step. The cost is GPU memory: the KV cache can consume a substantial share of VRAM.",
+      },
+      {
+        q: "How does PagedAttention help?",
+        a: "vLLM's PagedAttention splits each request's KV cache into small fixed-size blocks that can live in non-contiguous GPU memory, much like virtual memory paging in an operating system. That reduces fragmentation and wasted memory, so one server can handle more concurrent requests.",
+      },
+      {
+        q: "When is speculative decoding worth it?",
+        a: "When a small draft model predicts the large model's tokens accurately. The large model verifies several drafted tokens in one forward pass; if most are accepted, generation gets cheaper. If the draft model is often wrong, the extra work does not pay off.",
+      },
+    ],
+  },
+  {
+    id: "RF1GpS9uqoI",
+    slug: "why-ai-agents-need-to-dream",
+    title: "Why AI Agents Need to Dream",
+    description:
+      "Can an AI agent learn from its past mistakes without retraining the model? A breakdown of Anthropic's \"dreaming\" approach to agent memory: why saving conversations is not learning, the four layers of agent memory, the Pokémon experiment where 10 memory files beat 413, and how to build a similar memory system in your own application.",
+    summary:
+      "Saving an agent's past conversations is not the same as learning from them: an agent can store the transcript of a mistake and still repeat it. Anthropic's research on agent memory describes four layers — transcripts, memory notes, a connected memory representation, and context injected into every new conversation — and explores \"dreaming\", where an agent reviews past experiences in the background to extract reusable lessons, merge duplicates, update outdated information and correct wrong memories. Harsh Gupta covers the Pokémon experiment, where an agent with 10 focused memory files did better than one with 413, how dreaming fixed a wrong remembered location, a knowledge-wiki experiment, and a possible architecture for building something similar — along with the costs and risks.",
+    uploadDate: "2026-12-05T06:30:00-08:00",
+    duration: "PT7M37S",
+    durationLabel: "7:37",
+    topics: ["AI agents", "Agent memory", "Dreaming", "Memory consolidation", "Anthropic research", "Knowledge wiki", "System design"],
+    takeaways: [
+      "Retrieving an old conversation is not the same as learning from it. Without extracting the lesson, an agent can repeat the same mistake.",
+      "Anthropic describes agent memory in four layers: transcripts, memory notes, a connected memory representation (like a personal wiki), and context injected into every new conversation.",
+      "Dreaming means reviewing past experiences while the agent is idle: comparing similar episodes, saving reusable rules, merging duplicates, updating outdated information and correcting wrong memories — without retraining the model.",
+      "More memory is not better memory. In the Pokémon experiment, an agent with 10 memory files and 2 folders did better than one with 413 files and 225 folders, because it stored only what was useful.",
+      "A wrong memory can be worse than no memory: an agent that remembered a location incorrectly got stuck until dreaming checked its memories against past gameplay and fixed them.",
+      "You can build a similar system: store conversations, run a background worker that reviews them, and update a curated memory that future sessions can use.",
+      "Dreaming has costs: extra AI processing, the risk of saving wrong lessons, and limited context space if every memory is loaded into every conversation.",
+    ],
+    chapters: [
+      {
+        start: 0,
+        title: "Saving conversations is not learning",
+        paragraphs: [
+          "To make AI agents smarter, we may have to let them sleep. Imagine that on Monday an agent solves a database problem. On Tuesday the same problem comes back, and the AI makes the same mistake again. It saved the old conversation, but it didn't learn anything from it.",
+          "Anthropic is exploring an interesting approach to this problem called dreaming. Hey everyone, I'm Harsh, and in this video we'll break down how Anthropic's dreaming approach actually works, what its Pokémon experiment uncovered, and how you can build a smarter memory system into your own AI application.",
+        ],
+      },
+      {
+        start: 30,
+        title: "Finding information vs learning from it",
+        paragraphs: [
+          "When we build an AI agent, we can save its previous conversations, and when the user comes back, the AI can find relevant information in them. But finding information and learning something from that information are two completely different things.",
+          "Suppose the AI made a mistake in a database query: it used customer_id when the correct field was account_id. You told it the correct answer, and it saved the conversation. But did it understand what mistake it made? Maybe, maybe not. If the same problem comes up next time, it may get confused again, because it has the old conversation but it hasn't learned anything from it.",
+        ],
+      },
+      {
+        start: 62,
+        title: "The four layers of agent memory",
+        paragraphs: [
+          "To address this, Anthropic describes memory in four layers. The first is the transcript: the old conversations — who said what and how the AI replied.",
+          "The second layer is memory notes, where the AI saves important information as short notes. For example: the user uses Node.js; Redis is used for caching; the previous database problem was caused by a wrong field name.",
+          "The third layer is the memory representation. Think of it like a personal Wikipedia, where different pieces of information are connected to each other: a page for the backend, a page for the database, a page for previous incidents.",
+          "The fourth layer is injected context: important information given to the AI automatically with every new conversation, such as the user's preferences and the current project. But there is a limitation: the AI cannot process unlimited information at once, so you can't automatically load every memory.",
+        ],
+      },
+      {
+        start: 116,
+        title: "What dreaming means for an AI agent",
+        paragraphs: [
+          "Now the most interesting part: dreaming. We experience lots of things during the day, but we don't remember every small detail. Some experiences are important and help us make decisions in the future. Inspired by human memory consolidation, Anthropic is exploring a similar approach for AI agents: when the agent isn't busy, it can review its old conversations in the background.",
+          "For example, on Monday the agent solved a database problem, and on Tuesday a similar problem came up again. During dreaming, the agent compares both experiences and notices that the same mistake happened both times. Now it can save a reusable rule: verify the correct field names before writing a database query. The next time a similar problem comes up, the agent can use that lesson.",
+          "And dreaming doesn't only save new information. It can merge duplicate memories, update outdated information and correct incorrect memories. This doesn't mean we are retraining the agent — it means we are improving the agent's memory.",
+        ],
+      },
+      {
+        start: 172,
+        title: "The Pokémon experiment: 413 files vs 10",
+        paragraphs: [
+          "But is more memory always better? Not at all. Anthropic gave AI agents the task of playing a Pokémon game and observed how different agents managed their memory.",
+          "In one approach, the AI saved almost every detail: which item it found, where it went, which battle happened, what the result was — 413 memory files and 225 folders. In another approach: 10 memory files and just 2 folders.",
+          "Which approach do you think did better? The second one. Why? Because the player's current location and situation were already visible on the game screen, so there was no need to save those details again and again. The second agent stored only useful information: which strategies work, which routes are dangerous, what mistakes happened before, and what the next objective is. Instead of remembering everything, it remembered the important points.",
+          "That's the important lesson: good memory doesn't mean remembering everything. It means remembering the right things.",
+        ],
+      },
+      {
+        start: 228,
+        title: "When an agent remembers something wrong",
+        paragraphs: [
+          "Now another problem. If an AI agent remembers something incorrectly, it can keep relying on that wrong information in the future. Something like this happened in Anthropic's Pokémon experiment. The AI remembered a location incorrectly, kept moving in the wrong direction and got stuck in a navigation trap — because it trusted its saved memory.",
+          "Then the researchers ran dreaming. The AI matched its memory against its old gameplay conversations, found out that the location information was wrong, corrected the memory, started using the correct location and reached its destination in the game.",
+          "That gives us an important engineering lesson: an AI shouldn't only create memories, it should also check its old ones, because remembering wrong information can be worse than remembering nothing at all.",
+        ],
+      },
+      {
+        start: 280,
+        title: "A knowledge wiki that improves over time",
+        paragraphs: [
+          "Now imagine a company with 350,000 internal documents. Whenever your AI agent answers a question, it has to search those documents. But sometimes the answer isn't in a single document: the agent has to connect information from several of them.",
+          "For this problem, Anthropic had an AI build a knowledge wiki — in simple words, a website where related information is organized into separate pages that link to each other — and the AI keeps improving the wiki in the background. In Anthropic's experiment, using the wiki together with normal search improved results from 53% to 61%, which shows that search and organized knowledge can work together.",
+          "But you don't need a system this complex for every problem. If the answer is in a single document, simple search is enough.",
+        ],
+      },
+      {
+        start: 330,
+        title: "Building a similar memory system",
+        paragraphs: [
+          "So how can you use this idea in your own application? Suppose you're building an AI application in Node.js. You need three basic steps. First, save the user's conversations. Second, build a background worker that reviews old conversations. Third, select the important lessons and update the existing memory. For example, you can store conversations in MongoDB and use a background worker that reviews old conversations at a suitable time.",
+          "Look at the workflow: the user sends a request, the AI checks the relevant memories, uses them to generate an answer, and the conversation is stored. The background worker then reviews the information, selects what matters, and makes the updated memories available to future sessions. That way, every new session can benefit from past experience.",
+          "This architecture is not a description of Anthropic's actual internal implementation. It is one possible architecture inspired by Anthropic's research.",
+        ],
+      },
+      {
+        start: 384,
+        title: "The trade-offs of dreaming",
+        paragraphs: [
+          "That doesn't mean dreaming will automatically make every AI agent smarter. The approach has challenges. First is cost: reviewing old conversations needs extra AI processing. Second is wrong memories: if the AI saves incorrect information as important, it can keep making mistakes in the future. Third is too much information: if you load every memory into every conversation, there is less space left for new information, and updating memory in the background can take time.",
+          "So developers have to decide what to save, when to update it, and how to verify memories.",
+        ],
+      },
+      {
+        start: 418,
+        title: "Smart AI remembers the right things",
+        paragraphs: [
+          "The future of AI memory isn't about saving more information. A good AI agent should know what to remember, what to forget, and what to learn from its past mistakes. Dreaming is an interesting approach in that direction, because a smart AI isn't one that remembers everything — it's one that remembers the right things and doesn't repeat its mistakes.",
+          "If you enjoy AI architecture and real-world engineering breakdowns, subscribe, and tell me in the comments how you manage your own AI agent's memory. I'm Harsh — thanks for watching, and see you in the next video.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: "What is dreaming for AI agents?",
+        a: "An approach Anthropic is exploring where an agent reviews its past experiences in the background, while it is idle, to extract reusable lessons, merge duplicate memories, update outdated information and correct wrong memories. It improves the agent's memory, not the model's weights.",
+      },
+      {
+        q: "Is dreaming the same as retraining the model?",
+        a: "No. The model is not retrained. Dreaming curates the agent's external memory — notes and connected knowledge — so that future sessions start from better information.",
+      },
+      {
+        q: "What are the four layers of agent memory?",
+        a: "Transcripts (the raw past conversations), memory notes (short saved facts), a memory representation (connected pages, like a personal wiki), and injected context (information automatically given to the agent in every new conversation, such as user preferences and the current project).",
+      },
+      {
+        q: "Why did 10 memory files beat 413 in the Pokémon experiment?",
+        a: "Much of what the first agent saved — current location and situation — was already visible on the game screen. The second agent stored only what was useful later: working strategies, dangerous routes, past mistakes and the next objective.",
+      },
+      {
+        q: "How can I build something similar?",
+        a: "Store conversations (for example in MongoDB), run a background worker that periodically reviews them, and have it select the important lessons and update a curated memory that is loaded into future sessions. This is one possible architecture inspired by Anthropic's research, not a description of Anthropic's internal implementation.",
+      },
+      {
+        q: "What are the risks?",
+        a: "Extra processing cost for the reviews, the chance of saving an incorrect lesson that causes future mistakes, and limited context space if too many memories are loaded into every conversation.",
+      },
+    ],
+  },
 ];
 
 // `videos` is kept in publication order. Display order is derived from the upload date,
