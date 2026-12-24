@@ -15,11 +15,11 @@ export const themes = [
 
 export default function ThemeSwitcher() {
   const [open, setOpen] = useState(false);
-  const [current, setCurrent] = useState<string>("ember");
+  const [current, setCurrent] = useState<string>("bone");
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    setCurrent(document.documentElement.dataset.theme || "ember");
+    setCurrent(document.documentElement.dataset.theme || "bone");
   }, []);
 
   // Close when clicking anywhere else

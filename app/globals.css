@@ -25,8 +25,8 @@
   --text-muted: #a89d8e;
   --text-dim: #75695c;
   /* Theme: --accent (primary) and --accent-2 (secondary). Everything else is derived from them. */
-  --accent: #e2734a;
-  --accent-2: #d6a24e;
+  --accent: #e3d2b3;
+  --accent-2: #a89d8e;
   --a-100: color-mix(in oklab, var(--accent) 22%, #fff); --a-200: color-mix(in oklab, var(--accent) 45%, #fff);
   --a-300: color-mix(in oklab, var(--accent) 68%, #fff); --a-400: color-mix(in oklab, var(--accent) 85%, #fff);
   --a-500: var(--accent);
