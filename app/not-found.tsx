@@ -21,7 +21,7 @@ export default function NotFound() {
             The link may be out of date. Everything else is still where you left it.
           </p>
           <div className="flex flex-wrap gap-3 mt-8">
-            <Link href="/" className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white" style={{ background: "linear-gradient(135deg, #6366f1, #8b5cf6)" }}>
+            <Link href="/" className="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold">
               Back to the portfolio
             </Link>
             <Link href="/youtube" className="px-5 py-2.5 rounded-xl text-sm font-semibold glass-bright text-white/80 hover:text-white transition-colors">

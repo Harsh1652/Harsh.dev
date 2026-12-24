@@ -7,11 +7,11 @@ import { GitHubIcon, LinkedInIcon, YouTubeIcon } from "@/components/ui/BrandIcon
 import { site } from "@/lib/site";
 
 const links = [
-  { label: "Email", value: "harsh160502@gmail.com", icon: Mail, href: "mailto:harsh160502@gmail.com", color: "#818cf8" },
-  { label: "LinkedIn", value: "linkedin.com/in/harsh-gupta16", icon: LinkedInIcon, href: "https://www.linkedin.com/in/harsh-gupta16/", color: "#38bdf8" },
-  { label: "GitHub", value: "github.com/Harsh1652", icon: GitHubIcon, href: "https://github.com/Harsh1652", color: "#a78bfa" },
+  { label: "Email", value: "harsh160502@gmail.com", icon: Mail, href: "mailto:harsh160502@gmail.com", color: "#e2734a" },
+  { label: "LinkedIn", value: "linkedin.com/in/harsh-gupta16", icon: LinkedInIcon, href: "https://www.linkedin.com/in/harsh-gupta16/", color: "#c9b8a0" },
+  { label: "GitHub", value: "github.com/Harsh1652", icon: GitHubIcon, href: "https://github.com/Harsh1652", color: "#d6a24e" },
   { label: "YouTube", value: "AI breakdowns & transcripts", icon: YouTubeIcon, href: "/youtube", color: "#f87171" },
-  { label: "Resume", value: "View Resume", icon: FileText, href: site.resumeUrl, color: "#34d399" },
+  { label: "Resume", value: "View Resume", icon: FileText, href: site.resumeUrl, color: "#a3b18a" },
 ];
 
 export default function Contact() {
@@ -40,8 +40,8 @@ export default function Contact() {
   };
 
   const inputStyle = {
-    background: "rgba(255,255,255,0.035)",
-    border: "1px solid rgba(255,255,255,0.1)",
+    background: "rgba(245,237,225,0.035)",
+    border: "1px solid rgba(245,237,225,0.1)",
     fontFamily: "var(--font-body)",
     width: "100%",
     color: "white",
@@ -49,15 +49,15 @@ export default function Contact() {
 
   return (
     <section id="contact" ref={ref} className="relative py-20 sm:py-28 lg:py-32 overflow-hidden" style={{ background: "var(--bg-2)" }}>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[300px] sm:h-[450px] pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 100%, rgba(79,70,229,0.10), transparent 65%)" }} />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[300px] sm:h-[450px] pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%)" }} />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 relative z-10">
         <motion.div initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }} className="mb-10 sm:mb-14 text-center">
           <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-8 sm:w-12 h-px bg-indigo-500/40" />
+            <div className="w-8 sm:w-12 h-px bg-ember-500/40" />
             <span className="section-label">06 / Contact</span>
-            <div className="w-8 sm:w-12 h-px bg-indigo-500/40" />
+            <div className="w-8 sm:w-12 h-px bg-ember-500/40" />
           </div>
           <h2 className="section-title" style={{ fontFamily: "var(--font-display)" }}>
             Let&apos;s Build{" "}
@@ -79,8 +79,8 @@ export default function Contact() {
                     <input type="text" required value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="John Doe"
                       className="px-4 py-3 rounded-xl text-sm placeholder:text-white/25 outline-none transition-all"
                       style={inputStyle}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(129,140,248,0.6)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)")}
+                      onFocus={(e) => (e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 60%, transparent)")}
+                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(245,237,225,0.1)")}
                     />
                   </div>
                   <div>
@@ -88,8 +88,8 @@ export default function Contact() {
                     <input type="email" required value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="john@company.com"
                       className="px-4 py-3 rounded-xl text-sm placeholder:text-white/25 outline-none transition-all"
                       style={inputStyle}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(129,140,248,0.6)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)")}
+                      onFocus={(e) => (e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 60%, transparent)")}
+                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(245,237,225,0.1)")}
                     />
                   </div>
                   <div>
@@ -97,13 +97,13 @@ export default function Contact() {
                     <textarea rows={5} required value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} placeholder="We need a multi-agent system for..."
                       className="px-4 py-3 rounded-xl text-sm placeholder:text-white/25 outline-none transition-all resize-none"
                       style={inputStyle}
-                      onFocus={(e) => (e.currentTarget.style.borderColor = "rgba(129,140,248,0.6)")}
-                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)")}
+                      onFocus={(e) => (e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 60%, transparent)")}
+                      onBlur={(e) => (e.currentTarget.style.borderColor = "rgba(245,237,225,0.1)")}
                     />
                   </div>
-                  <motion.button type="submit" disabled={sending} whileHover={{ scale: 1.01, boxShadow: "0 0 28px rgba(99,102,241,0.45)" }} whileTap={{ scale: 0.99 }}
-                    className="w-full py-3.5 rounded-xl font-semibold text-sm text-white"
-                    style={{ background: sending ? "rgba(99,102,241,0.3)" : "linear-gradient(135deg, #6366f1, #8b5cf6)", fontFamily: "var(--font-body)" }}
+                  <motion.button type="submit" disabled={sending} whileHover={{ scale: 1.01, boxShadow: "0 0 28px color-mix(in srgb, var(--accent) 45%, transparent)" }} whileTap={{ scale: 0.99 }}
+                    className={`w-full py-3.5 rounded-xl font-semibold text-sm justify-center ${sending ? "" : "btn-primary"}`}
+                    style={{ background: sending ? "color-mix(in srgb, var(--accent) 30%, transparent)" : undefined, color: sending ? "var(--text)" : undefined, fontFamily: "var(--font-body)" }}
                   >
                     {sending ? (
                       <span className="flex items-center justify-center gap-2">
@@ -117,7 +117,7 @@ export default function Contact() {
                 </motion.form>
               ) : (
                 <motion.div key="success" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="card p-10 text-center">
-                  <CheckCircle2 size={44} strokeWidth={1.5} className="mx-auto mb-4 text-emerald-400" />
+                  <CheckCircle2 size={44} strokeWidth={1.5} className="mx-auto mb-4 text-sage-400" />
                   <h3 className="font-display font-bold text-xl mb-2" style={{ fontFamily: "var(--font-display)" }}>Message Sent!</h3>
                   <p className="text-sm text-white/50" style={{ fontFamily: "var(--font-body)" }}>I&apos;ll get back to you within 24 hours.</p>
                 </motion.div>

@@ -128,11 +128,11 @@ export default async function VideoPage({ params }: { params: Promise<{ slug: st
               <span>/</span>
               <Link href={INDEX_PATH} className="hover:text-white transition-colors">YouTube</Link>
               <span>/</span>
-              <span className="text-indigo-300 truncate max-w-[60vw]" aria-current="page">{video.title}</span>
+              <span className="text-ember-300 truncate max-w-[60vw]" aria-current="page">{video.title}</span>
             </nav>
 
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-5 text-xs text-white/50" style={{ fontFamily: "var(--font-mono)" }}>
-              <span className="text-indigo-300">EP {String(episodeNumber(video)).padStart(2, "0")}</span>
+              <span className="text-ember-300">EP {String(episodeNumber(video)).padStart(2, "0")}</span>
               <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} /><time dateTime={video.uploadDate}>{published}</time></span>
               <span className="inline-flex items-center gap-1.5"><Clock size={13} />{video.durationLabel}</span>
             </div>

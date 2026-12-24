@@ -18,13 +18,13 @@ const profile: { key: string; value: string | string[] }[] = [
 ];
 
 function ProfileCard() {
-  const str = (v: string) => <span className="text-emerald-300/90">&quot;{v}&quot;</span>;
+  const str = (v: string) => <span className="text-sage-300/90">&quot;{v}&quot;</span>;
   return (
     <div className="relative w-full max-w-md">
-      <div aria-hidden className="absolute -inset-24 pointer-events-none" style={{ background: "radial-gradient(closest-side, rgba(99,102,241,0.16), transparent)" }} />
+      <div aria-hidden className="absolute -inset-24 pointer-events-none" style={{ background: "radial-gradient(closest-side, color-mix(in srgb, var(--accent) 16%, transparent), transparent)" }} />
       <div className="relative card overflow-hidden" style={{ boxShadow: "0 30px 80px rgba(0,0,0,0.45)" }}>
         {/* Window bar */}
-        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: "var(--border)", background: "rgba(255,255,255,0.02)" }}>
+        <div className="flex items-center gap-2 px-4 py-3 border-b" style={{ borderColor: "var(--border)", background: "rgba(245,237,225,0.02)" }}>
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
           <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
@@ -33,14 +33,14 @@ function ProfileCard() {
         {/* Code */}
         <div className="px-5 py-5 text-[12.5px] sm:text-[13px] leading-[1.9] overflow-x-auto whitespace-pre" style={{ fontFamily: "var(--font-mono)" }}>
           <div>
-            <span className="text-violet-300">const </span>
-            <span className="text-sky-300">engineer</span>
+            <span className="text-ochre-300">const </span>
+            <span className="text-sand-300">engineer</span>
             <span className="text-white/40">{" = {"}</span>
           </div>
           {profile.map((row) => (
             <div key={row.key}>
               <div>
-                <span className="text-indigo-200/90">{"  " + row.key}</span>
+                <span className="text-ember-200/90">{"  " + row.key}</span>
                 <span className="text-white/40">: </span>
                 {Array.isArray(row.value) ? <span className="text-white/40">[</span> : <>{str(row.value)}<span className="text-white/40">,</span></>}
               </div>
@@ -58,7 +58,7 @@ function ProfileCard() {
         </div>
         {/* Status bar */}
         <div className="flex items-center justify-between px-5 py-3 border-t text-[11px]" style={{ borderColor: "var(--border)", fontFamily: "var(--font-mono)" }}>
-          <span className="flex items-center gap-2 text-emerald-300/80"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />online</span>
+          <span className="flex items-center gap-2 text-sage-300/80"><span className="w-1.5 h-1.5 rounded-full bg-sage-400 animate-pulse" />online</span>
           <span className="text-white/30">AI · Backend · Automation</span>
         </div>
       </div>
@@ -99,13 +99,13 @@ export default function About() {
 
   return (
     <section id="about" ref={ref} className="relative py-20 sm:py-28 lg:py-32 overflow-hidden" style={{ background: "var(--bg-2)" }}>
-      <div aria-hidden className="glow-orb -top-40 -right-40 w-[520px] sm:w-[720px] h-[520px] sm:h-[720px] animate-drift-b" style={{ background: "radial-gradient(circle, rgba(139,92,246,0.10) 0%, transparent 70%)" }} />
-      <div aria-hidden className="glow-orb -bottom-40 -left-40 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] animate-drift-a" style={{ background: "radial-gradient(circle, rgba(99,102,241,0.07) 0%, transparent 70%)" }} />
+      <div aria-hidden className="glow-orb -top-40 -right-40 w-[520px] sm:w-[720px] h-[520px] sm:h-[720px] animate-drift-b" style={{ background: "radial-gradient(circle, rgba(214,162,78,0.10) 0%, transparent 70%)" }} />
+      <div aria-hidden className="glow-orb -bottom-40 -left-40 w-[420px] sm:w-[600px] h-[420px] sm:h-[600px] animate-drift-a" style={{ background: "radial-gradient(circle, color-mix(in srgb, var(--accent) 7%, transparent) 0%, transparent 70%)" }} />
 
       <motion.div variants={containerVariants} initial="hidden" animate={inView ? "visible" : "hidden"} className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
         <motion.div variants={itemVariants} className="flex items-center gap-4 mb-8 sm:mb-10">
           <span className="section-label">01 / About</span>
-          <div className="w-10 h-px bg-indigo-500/40" />
+          <div className="w-10 h-px bg-ember-500/40" />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">

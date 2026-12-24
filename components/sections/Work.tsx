@@ -62,12 +62,12 @@ function SiteCaseStudyModal({ site, onClose }: { site: typeof sites[0]; onClose:
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={onClose} />
       <motion.div
         className="relative w-full max-w-3xl flex flex-col"
-        style={{ background: "rgba(8,8,8,0.98)", borderLeft: `1px solid ${site.color}20`, height: "100vh", zIndex: 1 }}
+        style={{ background: "rgba(14,12,10,0.98)", borderLeft: `1px solid ${site.color}20`, height: "100vh", zIndex: 1 }}
         initial={{ x: "100%" }} animate={{ x: 0 }} exit={{ x: "100%" }}
         transition={{ type: "spring", stiffness: 300, damping: 35 }}
       >
         <div className="flex-shrink-0 flex items-center px-6 sm:px-10 pt-5 pb-3">
-          <button onClick={onClose} className="w-9 h-9 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-colors" style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }} aria-label="Close"><X size={16} /></button>
+          <button onClick={onClose} className="w-9 h-9 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-colors" style={{ background: "rgba(245,237,225,0.06)", border: "1px solid rgba(245,237,225,0.1)" }} aria-label="Close"><X size={16} /></button>
         </div>
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto" style={{ overscrollBehavior: "contain" }}>
@@ -138,7 +138,7 @@ function SiteCaseStudyModal({ site, onClose }: { site: typeof sites[0]; onClose:
             )}
 
             {/* My Role */}
-            <div className="p-4 rounded-xl" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
+            <div className="p-4 rounded-xl" style={{ background: "rgba(245,237,225,0.03)", border: "1px solid rgba(245,237,225,0.06)" }}>
               <h3 className="text-xs font-mono uppercase tracking-widest text-white/30 mb-3" style={{ fontFamily: "var(--font-mono)" }}>My Role</h3>
               <p className="text-sm text-white/55 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{cs.role}</p>
             </div>
@@ -214,7 +214,7 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
       {/* Panel shell — animates in, does NOT scroll */}
       <motion.div
         className="relative w-full max-w-3xl flex flex-col"
-        style={{ background: "rgba(8,8,8,0.98)", borderLeft: `1px solid ${project.color}20`, height: "100vh", zIndex: 1 }}
+        style={{ background: "rgba(14,12,10,0.98)", borderLeft: `1px solid ${project.color}20`, height: "100vh", zIndex: 1 }}
         initial={{ x: "100%" }}
         animate={{ x: 0 }}
         exit={{ x: "100%" }}
@@ -225,7 +225,7 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
           <button
             onClick={onClose}
             className="w-9 h-9 rounded-full flex items-center justify-center text-white/40 hover:text-white transition-colors"
-            style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)" }}
+            style={{ background: "rgba(245,237,225,0.06)", border: "1px solid rgba(245,237,225,0.1)" }}
             aria-label="Close"
           >
             <X size={16} />
@@ -236,7 +236,7 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
         <div ref={scrollRef} className="flex-1 overflow-y-auto" style={{ overscrollBehavior: "contain" }}>
         <div className="px-6 sm:px-10 pb-20">
           {/* Hero */}
-          <div className="pt-10 pb-10 border-b" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+          <div className="pt-10 pb-10 border-b" style={{ borderColor: "rgba(245,237,225,0.06)" }}>
             <div className="flex items-center gap-3 mb-6">
               <span className="font-mono text-xs px-2 py-1 rounded" style={{ background: `${project.color}15`, color: project.color, border: `1px solid ${project.color}25`, fontFamily: "var(--font-mono)" }}>{project.category}</span>
             </div>
@@ -244,13 +244,13 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
             <p className="text-base sm:text-lg font-medium mb-2" style={{ color: project.color, fontFamily: "var(--font-body)" }}>{project.tagline}</p>
             <p className="text-sm text-white/40" style={{ fontFamily: "var(--font-mono)" }}>{project.subtitle}</p>
             <div className="flex gap-3 mt-6">
-              <a href={project.github} className="px-4 py-2 rounded-xl text-sm font-semibold glass-bright" style={{ fontFamily: "var(--font-body)", color: "rgba(255,255,255,0.7)" }}>GitHub ↗</a>
+              <a href={project.github} className="px-4 py-2 rounded-xl text-sm font-semibold glass-bright" style={{ fontFamily: "var(--font-body)", color: "rgba(245,237,225,0.7)" }}>GitHub ↗</a>
               {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ background: `${project.color}18`, border: `1px solid ${project.color}35`, color: project.color, fontFamily: "var(--font-body)" }}>Live Demo ↗</a>}
             </div>
           </div>
 
           {/* Results bento */}
-          <div className="py-8 border-b" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+          <div className="py-8 border-b" style={{ borderColor: "rgba(245,237,225,0.06)" }}>
             <p className="text-xs font-mono text-white/30 mb-4" style={{ fontFamily: "var(--font-mono)" }}>// Key Results</p>
             <div className="grid grid-cols-2 gap-3">
               {project.results.map((r) => (
@@ -286,7 +286,7 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
 
           {/* Architecture */}
           <Section title="Architecture" color={project.color}>
-            <div className="p-4 sm:p-5 rounded-xl" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.06)" }}>
+            <div className="p-4 sm:p-5 rounded-xl" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(245,237,225,0.06)" }}>
               <p className="text-xs font-mono text-white/25 mb-4" style={{ fontFamily: "var(--font-mono)" }}>// Data flow</p>
               <div className="flex flex-col">
                 {project.architecture.map((node, i) => (
@@ -348,7 +348,7 @@ function CaseStudyModal({ project, onClose }: { project: typeof projects[0]; onC
 
 function Section({ title, color, children }: { title: string; color: string; children: React.ReactNode }) {
   return (
-    <div className="py-7 border-b" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
+    <div className="py-7 border-b" style={{ borderColor: "rgba(245,237,225,0.06)" }}>
       <div className="flex items-center gap-3 mb-4">
         <div className="w-1 h-4 rounded-full" style={{ background: color }} />
         <h3 className="font-bold text-sm uppercase tracking-widest" style={{ fontFamily: "var(--font-display)", color }}>{title}</h3>
@@ -386,12 +386,12 @@ function ProjectListItem({ project, index, onOpen }: { project: typeof projects[
 
       <div
         className="relative py-7 sm:py-8 px-1 border-b"
-        style={{ borderColor: hovered ? `${project.color}40` : "rgba(255,255,255,0.07)", transition: "border-color 0.3s" }}
+        style={{ borderColor: hovered ? `${project.color}40` : "rgba(245,237,225,0.07)", transition: "border-color 0.3s" }}
       >
         <div className="flex gap-4 sm:gap-8 items-start lg:items-center">
           {/* Index */}
           <motion.span
-            animate={{ color: hovered ? project.color : "rgba(255,255,255,0.22)" }}
+            animate={{ color: hovered ? project.color : "rgba(245,237,225,0.22)" }}
             transition={{ duration: 0.3 }}
             className="text-2xl sm:text-3xl font-bold leading-none flex-shrink-0 w-10 sm:w-14 tabular-nums mt-7 lg:mt-0"
             style={{ fontFamily: "var(--font-display)" }}
@@ -407,7 +407,7 @@ function ProjectListItem({ project, index, onOpen }: { project: typeof projects[
             </div>
             <h3
               className="font-bold leading-tight mb-1.5"
-              style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.1rem, 2.5vw, 1.55rem)", color: hovered ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.88)", transition: "color 0.3s" }}
+              style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.1rem, 2.5vw, 1.55rem)", color: hovered ? "rgba(245,237,225,1)" : "rgba(245,237,225,0.88)", transition: "color 0.3s" }}
             >
               {project.title}
             </h3>
@@ -436,12 +436,12 @@ function ProjectListItem({ project, index, onOpen }: { project: typeof projects[
             animate={{ x: hovered ? 0 : -4 }}
             transition={{ duration: 0.25 }}
             className="hidden lg:inline-flex items-center gap-3 flex-shrink-0 text-sm font-medium"
-            style={{ color: hovered ? project.color : "rgba(255,255,255,0.55)", fontFamily: "var(--font-body)", transition: "color 0.3s" }}
+            style={{ color: hovered ? project.color : "rgba(245,237,225,0.55)", fontFamily: "var(--font-body)", transition: "color 0.3s" }}
           >
             Case study
             <span
               className="w-11 h-11 rounded-full flex items-center justify-center"
-              style={{ background: hovered ? project.color : "transparent", border: `1px solid ${hovered ? project.color : "rgba(255,255,255,0.14)"}`, color: hovered ? "#08080a" : "rgba(255,255,255,0.7)", transition: "all 0.3s" }}
+              style={{ background: hovered ? project.color : "transparent", border: `1px solid ${hovered ? project.color : "rgba(245,237,225,0.14)"}`, color: hovered ? "#0e0c0a" : "rgba(245,237,225,0.7)", transition: "all 0.3s" }}
             >
               <motion.span animate={{ rotate: hovered ? 45 : 0 }} transition={{ duration: 0.3 }} className="flex"><ArrowUpRight size={18} /></motion.span>
             </span>
@@ -470,7 +470,7 @@ function BrowserMockup({ site, index, onOpenCaseStudy }: { site: typeof sites[0]
       onHoverEnd={() => setHovered(false)}
       onClick={onOpenCaseStudy}
       className={`group relative py-7 sm:py-8 px-1 border-b ${onOpenCaseStudy ? "cursor-pointer" : ""}`}
-      style={{ borderColor: hovered ? `${site.color}40` : "rgba(255,255,255,0.07)", transition: "border-color 0.3s" }}
+      style={{ borderColor: hovered ? `${site.color}40` : "rgba(245,237,225,0.07)", transition: "border-color 0.3s" }}
     >
       {/* Hover glow */}
       <motion.div
@@ -483,7 +483,7 @@ function BrowserMockup({ site, index, onOpenCaseStudy }: { site: typeof sites[0]
       <div className="flex gap-4 sm:gap-8 items-start lg:items-center">
         {/* Index */}
         <motion.span
-          animate={{ color: hovered ? site.color : "rgba(255,255,255,0.22)" }}
+          animate={{ color: hovered ? site.color : "rgba(245,237,225,0.22)" }}
           transition={{ duration: 0.3 }}
           className="text-2xl sm:text-3xl font-bold leading-none flex-shrink-0 w-10 sm:w-14 tabular-nums mt-7 lg:mt-0"
           style={{ fontFamily: "var(--font-display)" }}
@@ -510,7 +510,7 @@ function BrowserMockup({ site, index, onOpenCaseStudy }: { site: typeof sites[0]
           </div>
           <h3
             className="font-bold leading-tight mb-1.5"
-            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.1rem, 2.5vw, 1.55rem)", color: hovered ? "rgba(255,255,255,1)" : "rgba(255,255,255,0.88)", transition: "color 0.3s" }}
+            style={{ fontFamily: "var(--font-display)", fontSize: "clamp(1.1rem, 2.5vw, 1.55rem)", color: hovered ? "rgba(245,237,225,1)" : "rgba(245,237,225,0.88)", transition: "color 0.3s" }}
           >
             {site.name}
           </h3>
@@ -541,12 +541,12 @@ function BrowserMockup({ site, index, onOpenCaseStudy }: { site: typeof sites[0]
             animate={{ x: hovered ? 0 : -4 }}
             transition={{ duration: 0.25 }}
             className="hidden lg:inline-flex items-center gap-3 flex-shrink-0 text-sm font-medium"
-            style={{ color: hovered ? site.color : "rgba(255,255,255,0.55)", fontFamily: "var(--font-body)", transition: "color 0.3s" }}
+            style={{ color: hovered ? site.color : "rgba(245,237,225,0.55)", fontFamily: "var(--font-body)", transition: "color 0.3s" }}
           >
             Case study
             <span
               className="w-11 h-11 rounded-full flex items-center justify-center"
-              style={{ background: hovered ? site.color : "transparent", border: `1px solid ${hovered ? site.color : "rgba(255,255,255,0.14)"}`, color: hovered ? "#08080a" : "rgba(255,255,255,0.7)", transition: "all 0.3s" }}
+              style={{ background: hovered ? site.color : "transparent", border: `1px solid ${hovered ? site.color : "rgba(245,237,225,0.14)"}`, color: hovered ? "#0e0c0a" : "rgba(245,237,225,0.7)", transition: "all 0.3s" }}
             >
               <motion.span animate={{ rotate: hovered ? 45 : 0 }} transition={{ duration: 0.3 }} className="flex"><ArrowUpRight size={18} /></motion.span>
             </span>
@@ -559,7 +559,7 @@ function BrowserMockup({ site, index, onOpenCaseStudy }: { site: typeof sites[0]
 
 function GroupLabel({ label, count }: { label: string; count: number }) {
   return (
-    <div className="flex items-center gap-4 pb-3 border-b" style={{ borderColor: "rgba(255,255,255,0.12)" }}>
+    <div className="flex items-center gap-4 pb-3 border-b" style={{ borderColor: "rgba(245,237,225,0.12)" }}>
       <h3 className="text-xs uppercase tracking-[0.18em] text-white/70" style={{ fontFamily: "var(--font-mono)" }}>{label}</h3>
       <span className="text-xs text-white/30" style={{ fontFamily: "var(--font-mono)" }}>{String(count).padStart(2, "0")}</span>
     </div>
@@ -576,7 +576,7 @@ export default function Work() {
 
   return (
     <section id="projects" ref={ref} className="relative py-20 sm:py-28 lg:py-32" style={{ background: "var(--bg)" }}>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
 
       <div className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
 
@@ -589,7 +589,7 @@ export default function Work() {
         >
           <div className="flex items-center gap-4 mb-4">
             <span className="section-label">02 / Work</span>
-            <div className="w-8 h-px bg-indigo-500/40" />
+            <div className="w-8 h-px bg-ember-500/40" />
           </div>
           <h2 className="section-title" style={{ fontFamily: "var(--font-display)" }}>
             Featured <span className="gradient-text">Case Studies</span>

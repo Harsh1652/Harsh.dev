@@ -10,7 +10,7 @@ export default function AppleIcon() {
       <div
         style={{
           width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center",
-          background: "linear-gradient(135deg, #6366f1, #8b5cf6)", color: "#fff",
+          background: "linear-gradient(135deg, #d9623a, #c8893e)", color: "#fff",
           fontSize: 104, fontWeight: 800, letterSpacing: -4, fontFamily: "sans-serif",
         }}
       >

@@ -4,11 +4,11 @@ import { motion, useInView } from "framer-motion";
 import { PhoneCall, TrendingDown, FileText, Bot, Languages, type LucideIcon } from "lucide-react";
 
 const metrics: { value: number; suffix: string; label: string; icon: LucideIcon; color: string }[] = [
-  { value: 200, suffix: "+", label: "Calls Processed Daily", icon: PhoneCall, color: "#818cf8" },
-  { value: 50, suffix: "%", label: "Prompt Cost Reduction", icon: TrendingDown, color: "#34d399" },
-  { value: 300, suffix: "+", label: "Page Documents", icon: FileText, color: "#38bdf8" },
-  { value: 10, suffix: "+", label: "AI Agents Built", icon: Bot, color: "#a78bfa" },
-  { value: 95, suffix: "%", label: "Hindi Accuracy", icon: Languages, color: "#f59e0b" },
+  { value: 200, suffix: "+", label: "Calls Processed Daily", icon: PhoneCall, color: "#e2734a" },
+  { value: 50, suffix: "%", label: "Prompt Cost Reduction", icon: TrendingDown, color: "#a3b18a" },
+  { value: 300, suffix: "+", label: "Page Documents", icon: FileText, color: "#c9b8a0" },
+  { value: 10, suffix: "+", label: "AI Agents Built", icon: Bot, color: "#d6a24e" },
+  { value: 95, suffix: "%", label: "Hindi Accuracy", icon: Languages, color: "#b97a68" },
 ];
 
 function AnimatedMetric({ value, suffix, label, icon: Icon, color, delay, className = "" }: typeof metrics[0] & { delay: number; className?: string }) {
@@ -62,7 +62,7 @@ export default function Metrics() {
 
   return (
     <section id="metrics" ref={ref} className="relative py-20 sm:py-28 lg:py-32 overflow-hidden" style={{ background: "var(--bg)" }}>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-sky-500/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-sand-500/20 to-transparent" />
 
       {/* Background large text - clamped to avoid overflow */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden" aria-hidden>
@@ -74,9 +74,9 @@ export default function Metrics() {
       <div className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16 relative z-10">
         <motion.div initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }} className="mb-10 sm:mb-14 text-center">
           <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-8 sm:w-12 h-px bg-sky-500/40" />
+            <div className="w-8 sm:w-12 h-px bg-sand-500/40" />
             <span className="section-label">05 / Impact</span>
-            <div className="w-8 sm:w-12 h-px bg-sky-500/40" />
+            <div className="w-8 sm:w-12 h-px bg-sand-500/40" />
           </div>
           <h2 className="section-title" style={{ fontFamily: "var(--font-display)" }}>Numbers That <span className="gradient-text">Matter</span></h2>
           <p className="section-lead mt-4 max-w-xl mx-auto">Real production metrics from AI systems I&apos;ve built and deployed.</p>

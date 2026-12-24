@@ -13,6 +13,9 @@ import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/ui/ScrollProgress";
 import SmoothScroll from "@/components/providers/SmoothScroll";
+import Marquee from "@/components/ui/Marquee";
+
+const bandWords = ["Design", "Build", "Ship", "Scale", "Automate", "Iterate"];
 
 const CustomCursor = dynamic(() => import("@/components/ui/CustomCursor"), { ssr: false });
 
@@ -41,6 +44,11 @@ export default function HomeClient() {
           <About />
           <Work />
           <Experience />
+          <div aria-hidden className="py-10 sm:py-16 overflow-hidden">
+            <div className="-rotate-2 scale-105 border-y border-white/[0.07] py-5 bg-[#120f0c]">
+              <Marquee items={bandWords} itemClassName="font-display font-extrabold uppercase text-outline text-5xl sm:text-7xl tracking-tight whitespace-nowrap" />
+            </div>
+          </div>
           <TechStack />
           <Metrics />
           <Contact />

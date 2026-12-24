@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { SITE_URL, site, absoluteUrl } from "@/lib/site";
+import { themeInitScript } from "@/lib/theme";
+import ThemeSwitcher from "@/components/ui/ThemeSwitcher";
 import "./globals.css";
 
 // Self-hosted variable fonts. Downloading these at build time from Google
@@ -62,7 +64,7 @@ export const metadata: Metadata = {
   category: "technology",
 };
 
-export const viewport: Viewport = { themeColor: "#080808", colorScheme: "dark" };
+export const viewport: Viewport = { themeColor: "#0e0c0a", colorScheme: "dark" };
 
 // Entity data for search engines and AI answer engines
 const jsonLd = {
@@ -98,10 +100,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+      </head>
       <body className="antialiased" suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="skip-link">Skip to content</a>
         {children}
+        <ThemeSwitcher />
       </body>
     </html>
   );

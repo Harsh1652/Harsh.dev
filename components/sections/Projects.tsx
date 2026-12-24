@@ -10,7 +10,7 @@ const projects = [
     description: "AI-powered contract analysis using multiple autonomous agents capable of extracting, validating, and reviewing enterprise contracts with structured outputs and streaming responses.",
     tech: ["LangGraph", "FastAPI", "GPT-4o", "Next.js", "Pydantic", "LangSmith"],
     metrics: [{ value: "50%", label: "LLM Cost Reduction" }, { value: "∞", label: "Streaming" }, { value: "Multi", label: "Agent Workflow" }, { value: "100%", label: "Structured Output" }],
-    color: "#6366f1", gradient: "from-indigo-600/20 to-violet-600/10", icon: "🧠", github: "#", demo: "#",
+    color: "#d9623a", gradient: "from-ember-600/20 to-ochre-600/10", icon: "🧠", github: "#", demo: "#",
   },
   {
     id: 2, tag: "02",
@@ -19,7 +19,7 @@ const projects = [
     description: "5 parallel AI agents collaborating for comprehensive stock research — financial data analysis, news intelligence, sentiment analysis, and buy/hold/sell recommendations in 30 seconds.",
     tech: ["LangGraph", "OpenAI", "FastAPI", "Redis", "WebSockets", "Python"],
     metrics: [{ value: "30s", label: "Full Research" }, { value: "$0.0003", label: "Per Analysis" }, { value: "5x", label: "Parallel Agents" }, { value: "95%", label: "Accuracy" }],
-    color: "#38bdf8", gradient: "from-sky-600/20 to-cyan-600/10", icon: "📈", github: "#", demo: "#",
+    color: "#c9b8a0", gradient: "from-sand-600/20 to-sand-600/10", icon: "📈", github: "#", demo: "#",
   },
   {
     id: 3, tag: "03",
@@ -28,7 +28,7 @@ const projects = [
     description: "Enterprise-grade RAG platform processing 300+ page regulatory PDFs with workspace isolation, RBAC, semantic search, and real-time document processing for compliance teams.",
     tech: ["Pinecone", "LangChain", "FastAPI", "MongoDB", "Next.js", "Docker"],
     metrics: [{ value: "300+", label: "Page PDFs" }, { value: "RBAC", label: "Access Control" }, { value: "Semantic", label: "Search" }, { value: "Multi", label: "Workspace" }],
-    color: "#34d399", gradient: "from-emerald-600/20 to-teal-600/10", icon: "📋", github: "#", demo: "#",
+    color: "#a3b18a", gradient: "from-sage-600/20 to-sage-600/10", icon: "📋", github: "#", demo: "#",
   },
 ];
 
@@ -70,7 +70,7 @@ function ProjectCard({ project, index, onOpen }: { project: typeof projects[0]; 
 
           <div className="grid grid-cols-2 gap-2 sm:gap-3">
             {project.metrics.map((m) => (
-              <div key={m.label} className="p-2.5 sm:p-3 rounded-lg" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div key={m.label} className="p-2.5 sm:p-3 rounded-lg" style={{ background: "rgba(245,237,225,0.03)", border: "1px solid rgba(245,237,225,0.06)" }}>
                 <div className="font-display font-bold text-base sm:text-lg" style={{ fontFamily: "var(--font-display)", color: project.color }}>{m.value}</div>
                 <div className="text-xs text-white/40 mt-0.5 leading-tight" style={{ fontFamily: "var(--font-body)" }}>{m.label}</div>
               </div>
@@ -81,8 +81,8 @@ function ProjectCard({ project, index, onOpen }: { project: typeof projects[0]; 
             <button onClick={() => onOpen(project.id)} className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ background: `${project.color}18`, border: `1px solid ${project.color}35`, color: project.color, fontFamily: "var(--font-body)" }}>
               Architecture →
             </button>
-            <a href={project.github} className="px-4 py-2 rounded-xl text-sm font-semibold glass-bright" style={{ fontFamily: "var(--font-body)", color: "rgba(255,255,255,0.6)" }}>GitHub</a>
-            <a href={project.demo} className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ fontFamily: "var(--font-body)", color: "rgba(255,255,255,0.4)", border: "1px solid rgba(255,255,255,0.08)" }}>Live Demo</a>
+            <a href={project.github} className="px-4 py-2 rounded-xl text-sm font-semibold glass-bright" style={{ fontFamily: "var(--font-body)", color: "rgba(245,237,225,0.6)" }}>GitHub</a>
+            <a href={project.demo} className="px-4 py-2 rounded-xl text-sm font-semibold" style={{ fontFamily: "var(--font-body)", color: "rgba(245,237,225,0.4)", border: "1px solid rgba(245,237,225,0.08)" }}>Live Demo</a>
           </div>
         </div>
       </div>
@@ -90,7 +90,7 @@ function ProjectCard({ project, index, onOpen }: { project: typeof projects[0]; 
       {/* Visual */}
       <div className={`${isEven ? "order-2" : "order-2 lg:order-1"} w-full`}>
         <div className={`relative rounded-2xl overflow-hidden bg-gradient-to-br ${project.gradient} p-px`} style={{ aspectRatio: "16/10" }}>
-          <div className="w-full h-full rounded-2xl flex items-center justify-center" style={{ background: "rgba(8,8,8,0.75)" }}>
+          <div className="w-full h-full rounded-2xl flex items-center justify-center" style={{ background: "rgba(14,12,10,0.75)" }}>
             <div className="relative w-full h-full p-6 sm:p-8">
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="w-14 sm:w-20 h-14 sm:h-20 rounded-2xl flex items-center justify-center text-3xl sm:text-4xl animate-float" style={{ background: `${project.color}12`, border: `1px solid ${project.color}25` }}>{project.icon}</div>
@@ -140,7 +140,7 @@ function ProjectModal({ id, onClose }: { id: number; onClose: () => void }) {
             </div>
           </div>
           <p className="text-sm sm:text-base text-white/60 leading-relaxed" style={{ fontFamily: "var(--font-body)" }}>{project.description}</p>
-          <div className="rounded-xl p-4 sm:p-5" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(255,255,255,0.06)" }}>
+          <div className="rounded-xl p-4 sm:p-5" style={{ background: "rgba(0,0,0,0.4)", border: "1px solid rgba(245,237,225,0.06)" }}>
             <p className="text-xs font-mono text-white/30 mb-3" style={{ fontFamily: "var(--font-mono)" }}>// System Architecture</p>
             <div className="flex flex-wrap gap-2 items-center">
               {["Input","→","API Gateway","→","Orchestrator","→","AI Agents","→","Memory","→","Output"].map((item,i) => (
@@ -150,7 +150,7 @@ function ProjectModal({ id, onClose }: { id: number; onClose: () => void }) {
           </div>
           <div className="grid grid-cols-2 gap-3">
             {project.metrics.map((m) => (
-              <div key={m.label} className="p-3 sm:p-4 rounded-xl" style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.06)" }}>
+              <div key={m.label} className="p-3 sm:p-4 rounded-xl" style={{ background: "rgba(245,237,225,0.03)", border: "1px solid rgba(245,237,225,0.06)" }}>
                 <div className="font-display font-bold text-lg sm:text-xl" style={{ fontFamily: "var(--font-display)", color: project.color }}>{m.value}</div>
                 <div className="text-xs sm:text-sm text-white/40" style={{ fontFamily: "var(--font-body)" }}>{m.label}</div>
               </div>
@@ -177,12 +177,12 @@ export default function Projects() {
   return (
     <section id="projects" ref={ref} className="relative py-20 sm:py-28 lg:py-32" style={{ background: "var(--bg)" }}>
       <div className="noise-overlay" />
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-indigo-500/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ember-500/20 to-transparent" />
       <div className="max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
         <motion.div initial={{ opacity: 0, y: 50, filter: "blur(6px)" }} animate={inView ? { opacity: 1, y: 0, filter: "blur(0px)" } : {}} transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }} className="mb-10 sm:mb-14">
           <div className="flex items-center gap-4 mb-4">
             <span className="section-label">02 / Featured Work</span>
-            <div className="w-8 h-px bg-indigo-500/40" />
+            <div className="w-8 h-px bg-ember-500/40" />
           </div>
           <h2 className="section-title" style={{ fontFamily: "var(--font-display)" }}>Featured <span className="gradient-text">AI Systems</span></h2>
           <p className="text-sm sm:text-base text-white/40 mt-3 max-w-xl" style={{ fontFamily: "var(--font-body)" }}>Production deployments that solve real business problems at scale.</p>

@@ -25,6 +25,13 @@ export default function CustomCursor() {
       dot.style.transform = `translate3d(${mouseX - 4}px, ${mouseY - 4}px, 0)`;
       if (!shown) { shown = true; ringX = mouseX; ringY = mouseY; dot.style.opacity = ring.style.opacity = "1"; }
       if (!animFrame) animFrame = requestAnimationFrame(animate);
+      // Feed the hovered card its local pointer position for the spotlight border (see .card::after)
+      const card = (e.target as HTMLElement).closest?.(".card") as HTMLElement | null;
+      if (card) {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      }
     };
 
     const lerp = (a: number, b: number, n: number) => a + (b - a) * n;
@@ -78,25 +85,26 @@ export default function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="fixed top-0 left-0 w-2 h-2 rounded-full bg-white z-[99999] pointer-events-none"
-        style={{ willChange: "transform", opacity: 0 }}
+        className="fixed top-0 left-0 w-2 h-2 rounded-full z-[99999] pointer-events-none"
+        style={{ willChange: "transform", opacity: 0, background: "var(--accent)" }}
       />
       <div
         ref={ringRef}
-        className="fixed top-0 left-0 w-10 h-10 rounded-full border border-white/40 z-[99998] pointer-events-none flex items-center justify-center"
+        className="fixed top-0 left-0 w-10 h-10 rounded-full border z-[99998] pointer-events-none flex items-center justify-center"
         style={{
-          transition: "width 0.3s, height 0.3s, border-color 0.3s, margin 0.3s",
+          transition: "width 0.45s cubic-bezier(0.22,1,0.36,1), height 0.45s cubic-bezier(0.22,1,0.36,1), border-color 0.3s, margin 0.45s cubic-bezier(0.22,1,0.36,1), background-color 0.3s",
+          backgroundColor: isHovering ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "transparent",
           willChange: "transform",
           opacity: 0,
           width: isHovering ? "64px" : "40px",
           height: isHovering ? "64px" : "40px",
-          borderColor: isHovering ? "rgba(129,140,248,0.8)" : "rgba(255,255,255,0.4)",
+          borderColor: isHovering ? "color-mix(in srgb, var(--accent) 90%, transparent)" : "rgba(245,237,225,0.35)",
           marginLeft: isHovering ? "-12px" : "0",
           marginTop: isHovering ? "-12px" : "0",
         }}
       >
         {label && (
-          <span className="text-[9px] font-mono text-accent uppercase tracking-widest text-indigo-400 whitespace-nowrap">
+          <span className="text-[9px] font-mono uppercase tracking-widest text-ember-300 whitespace-nowrap">
             {label}
           </span>
         )}

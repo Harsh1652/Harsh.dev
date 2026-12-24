@@ -1,52 +1,31 @@
 "use client";
-import { useEffect, useRef, createContext, useContext } from "react";
-import Lenis from "@studio-freight/lenis";
+import { useEffect, createContext, useContext } from "react";
 
-const LenisContext = createContext<{ stop: () => void; start: () => void }>({
-  stop: () => {},
-  start: () => {},
-});
+// Native scrolling. The page used Lenis (JS-driven smooth scroll) before, but that moves the page
+// from the main thread on every frame, so any busy frame became a visible scroll stutter.
+// Native scrolling runs on the compositor thread and stays smooth even while JS is busy.
+// The stop/start API is kept for the modals that lock the page behind them.
+
+const lock = () => { document.documentElement.style.overflow = "hidden"; };
+const unlock = () => { document.documentElement.style.overflow = ""; };
+
+const ScrollLockContext = createContext<{ stop: () => void; start: () => void }>({ stop: lock, start: unlock });
 
 export function useLenis() {
-  return useContext(LenisContext);
+  return useContext(ScrollLockContext);
 }
 
 export default function SmoothScroll({ children, paused = false }: { children: React.ReactNode; paused?: boolean }) {
-  const lenisRef = useRef<Lenis | null>(null);
-  const pausedRef = useRef(paused);
-
-  useEffect(() => {
-    // lerp-based smoothing tracks the wheel closely; the old 1.2s eased duration made scrolling feel delayed
-    const lenis = new Lenis({ lerp: 0.14, smoothWheel: true, wheelMultiplier: 1 });
-    lenisRef.current = lenis;
-    if (pausedRef.current) lenis.stop();
-
-    let frame = requestAnimationFrame(function tick(time) {
-      lenis.raf(time);
-      frame = requestAnimationFrame(tick);
-    });
-
-    return () => {
-      cancelAnimationFrame(frame);
-      lenis.destroy();
-    };
-  }, []);
-
   // Hold scrolling while an overlay (e.g. the loading screen) covers the page
   useEffect(() => {
-    pausedRef.current = paused;
-    if (paused) lenisRef.current?.stop();
-    else lenisRef.current?.start();
+    if (paused) lock();
+    else unlock();
+    return unlock;
   }, [paused]);
 
-  const ctx = {
-    stop: () => lenisRef.current?.stop(),
-    start: () => lenisRef.current?.start(),
-  };
-
   return (
-    <LenisContext.Provider value={ctx}>
+    <ScrollLockContext.Provider value={{ stop: lock, start: unlock }}>
       {children}
-    </LenisContext.Provider>
+    </ScrollLockContext.Provider>
   );
 }

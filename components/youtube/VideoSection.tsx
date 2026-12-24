@@ -10,7 +10,7 @@ const display = { fontFamily: "var(--font-display)" };
 function SubHeading({ children }: { children: React.ReactNode }) {
   return (
     <h3 className="flex items-center gap-3 text-xs uppercase tracking-[0.18em] text-white/70 mb-5" style={mono}>
-      <span className="w-1 h-4 rounded-full bg-indigo-400" />
+      <span className="w-1 h-4 rounded-full bg-ember-400" />
       {children}
     </h3>
   );
@@ -39,13 +39,13 @@ export default function VideoSection({ video, standalone = false }: { video: Vid
       id={video.slug}
       aria-labelledby={standalone ? undefined : `${video.slug}-title`}
       className={standalone ? "pb-14 sm:pb-20" : "scroll-mt-28 py-14 sm:py-20 border-t"}
-      style={standalone ? undefined : { borderColor: "rgba(255,255,255,0.08)" }}
+      style={standalone ? undefined : { borderColor: "rgba(245,237,225,0.08)" }}
     >
       {/* Header — skipped when standalone, because the page hero already carries this */}
       {!standalone && (
       <header className="mb-8 sm:mb-10">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 mb-4 text-xs text-white/50" style={mono}>
-          <span className="text-indigo-300">EP {String(episodeNumber(video)).padStart(2, "0")}</span>
+          <span className="text-ember-300">EP {String(episodeNumber(video)).padStart(2, "0")}</span>
           <span className="inline-flex items-center gap-1.5"><CalendarDays size={13} /><time dateTime={video.uploadDate}>{published}</time></span>
           <span className="inline-flex items-center gap-1.5"><Clock size={13} />{video.durationLabel}</span>
         </div>
@@ -94,9 +94,9 @@ export default function VideoSection({ video, standalone = false }: { video: Vid
                 <button
                   onClick={() => jumpTo(c.start)}
                   className="group w-full flex items-start gap-3 px-2 py-2 rounded-lg text-left transition-colors hover:bg-white/5"
-                  style={{ background: activeChapter === i ? "rgba(129,140,248,0.1)" : undefined }}
+                  style={{ background: activeChapter === i ? "color-mix(in srgb, var(--accent) 10%, transparent)" : undefined }}
                 >
-                  <span className="text-[11px] tabular-nums pt-0.5 w-8 flex-shrink-0 text-indigo-300" style={mono}>{formatTime(c.start)}</span>
+                  <span className="text-[11px] tabular-nums pt-0.5 w-8 flex-shrink-0 text-ember-300" style={mono}>{formatTime(c.start)}</span>
                   <span className={`text-[13px] leading-snug transition-colors ${activeChapter === i ? "text-white" : "text-white/60 group-hover:text-white"}`}>{c.title}</span>
                 </button>
               </li>
@@ -116,7 +116,7 @@ export default function VideoSection({ video, standalone = false }: { video: Vid
           <ul className="space-y-3">
             {video.takeaways.map((t, i) => (
               <li key={i} className="flex gap-3 text-[15px] text-white/70 leading-relaxed">
-                <span className="text-[11px] text-indigo-300 pt-1 tabular-nums flex-shrink-0" style={mono}>{String(i + 1).padStart(2, "0")}</span>
+                <span className="text-[11px] text-ember-300 pt-1 tabular-nums flex-shrink-0" style={mono}>{String(i + 1).padStart(2, "0")}</span>
                 {t}
               </li>
             ))}
@@ -133,7 +133,7 @@ export default function VideoSection({ video, standalone = false }: { video: Vid
               {video.chapters.map((c) => (
                 <div key={c.start}>
                   <h4 className="flex items-center gap-3 mb-3">
-                    <button onClick={() => jumpTo(c.start)} className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] tabular-nums text-indigo-300 hover:text-white transition-colors" style={{ ...mono, background: "rgba(129,140,248,0.1)", border: "1px solid rgba(129,140,248,0.2)" }} aria-label={`Play from ${formatTime(c.start)}`}>
+                    <button onClick={() => jumpTo(c.start)} className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] tabular-nums text-ember-300 hover:text-white transition-colors" style={{ ...mono, background: "color-mix(in srgb, var(--accent) 10%, transparent)", border: "1px solid color-mix(in srgb, var(--accent) 20%, transparent)" }} aria-label={`Play from ${formatTime(c.start)}`}>
                       <Play size={10} fill="currentColor" />{formatTime(c.start)}
                     </button>
                     <span className="font-bold text-base text-white/90" style={display}>{c.title}</span>
@@ -144,13 +144,13 @@ export default function VideoSection({ video, standalone = false }: { video: Vid
                 </div>
               ))}
             </div>
-            {!expanded && <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #0f0f10)" }} />}
+            {!expanded && <div className="absolute bottom-0 left-0 right-0 h-32 pointer-events-none" style={{ background: "linear-gradient(to bottom, transparent, #13100d)" }} />}
           </div>
           <button
             onClick={() => setExpanded((v) => !v)}
             aria-expanded={expanded}
             aria-controls={`${video.slug}-transcript`}
-            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-indigo-300 hover:text-white transition-colors"
+            className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ember-300 hover:text-white transition-colors"
           >
             {expanded ? "Collapse transcript" : "Read the full transcript"}
             <ChevronDown size={16} className="transition-transform" style={{ transform: expanded ? "rotate(180deg)" : undefined }} />

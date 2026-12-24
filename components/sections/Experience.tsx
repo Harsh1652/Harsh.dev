@@ -17,7 +17,7 @@ function ExperienceItem({ exp, index }: { exp: typeof experiences[0]; index: num
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.7, delay: index * 0.12, ease: [0.23, 1, 0.32, 1] }}
       className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 lg:gap-10 py-8 sm:py-10 border-t"
-      style={{ borderColor: "rgba(255,255,255,0.08)" }}
+      style={{ borderColor: "rgba(245,237,225,0.08)" }}
     >
       {/* Meta column */}
       <div className="flex lg:flex-col items-start justify-between lg:justify-start gap-3">
@@ -53,7 +53,7 @@ function ExperienceItem({ exp, index }: { exp: typeof experiences[0]; index: num
                     <div className="flex flex-wrap gap-1.5 mb-5">
                       {proj.tech.map((t) => <span key={t} className="chip">{t}</span>)}
                     </div>
-                    <div className="mt-auto flex items-center gap-2 pt-4 border-t text-sm font-medium" style={{ borderColor: "rgba(255,255,255,0.07)", color: exp.color, fontFamily: "var(--font-body)" }}>
+                    <div className="mt-auto flex items-center gap-2 pt-4 border-t text-sm font-medium" style={{ borderColor: "rgba(245,237,225,0.07)", color: exp.color, fontFamily: "var(--font-body)" }}>
                       <TrendingUp size={15} className="flex-shrink-0" />
                       {proj.impact}
                     </div>
@@ -77,17 +77,17 @@ export default function Experience() {
   const inView = useInView(ref, { once: true });
   return (
     <section id="experience" ref={ref} className="relative py-20 sm:py-28 lg:py-32" style={{ background: "var(--bg-2)" }}>
-      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-violet-500/20 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-ochre-500/20 to-transparent" />
       <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 lg:px-16">
         <motion.div initial={{ opacity: 0, y: 50 }} animate={inView ? { opacity: 1, y: 0 } : {}} transition={{ duration: 0.8, ease: [0.23, 1, 0.32, 1] }} className="mb-10 sm:mb-14">
           <div className="flex items-center gap-4 mb-4">
             <span className="section-label">03 / Experience</span>
-            <div className="w-8 h-px bg-violet-500/40" />
+            <div className="w-8 h-px bg-ochre-500/40" />
           </div>
           <h2 className="section-title" style={{ fontFamily: "var(--font-display)" }}>Production <span className="gradient-text">Experience</span></h2>
           <p className="section-lead mt-4 max-w-xl">Building AI systems that run in production and solve real business problems.</p>
         </motion.div>
-        <div className="border-b" style={{ borderColor: "rgba(255,255,255,0.08)" }}>
+        <div className="border-b" style={{ borderColor: "rgba(245,237,225,0.08)" }}>
           {experiences.map((exp, i) => <ExperienceItem key={exp.id} exp={exp} index={i} />)}
         </div>
       </div>
